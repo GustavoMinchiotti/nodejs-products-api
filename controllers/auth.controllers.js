@@ -1,2 +1,9 @@
-// Pendiente: recibir las credenciales de POST /auth/login y llamar al servicio.
-// La autenticacion se implementara en una etapa posterior.
+import * as authService from '../services/auth.services.js';
+
+export function login(req, res, next) {
+  try {
+    res.status(200).json(authService.login(req.body));
+  } catch (error) {
+    next(error);
+  }
+}

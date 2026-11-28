@@ -3,7 +3,7 @@ export function manejarErrores(error, req, res, next) {
     return res.status(400).json({ message: 'El cuerpo debe contener JSON valido' });
   }
 
-  if (error.status === 400 || error.status === 404) {
+  if (error.status === 400 || error.status === 401 || error.status === 404) {
     return res.status(error.status).json({ message: error.message });
   }
 

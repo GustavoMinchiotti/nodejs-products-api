@@ -1,6 +1,7 @@
 import { Router } from 'express';
+import { login } from '../controllers/auth.controllers.js';
 
 const router = Router();
+router.post('/login', login);
 
-// Pendiente: POST /auth/login. Este router no se monta hasta implementar JWT.
 export default router;
