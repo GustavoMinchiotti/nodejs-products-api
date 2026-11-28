@@ -1,7 +1,4 @@
-import { randomUUID } from 'node:crypto';
-
-// Almacenamiento temporal: los datos se pierden al reiniciar el servidor.
-const productos = [];
+import * as productosModel from '../models/products.models.js';
 
 function lanzarError(message, status) {
   const error = new Error(message);
@@ -28,35 +25,34 @@ function validarProducto(datos) {
   return { title: title.trim(), price, category: category.trim() };
 }
 
-export function obtenerProductos() {
-  return productos;
+export async function obtenerProductos() {
+  return await productosModel.obtenerProductos();
 }
 
-export function obtenerProductoPorId(id) {
-  const producto = productos.find((producto) => producto.id === id);
+export async function obtenerProductoPorId(id) {
+  if (typeof id !== 'string' || !id.trim() || id.includes('/')) {
+    lanzarError('El identificador del producto no es valido', 400);
+  }
+  const producto = await productosModel.obtenerProductoPorId(id);
   if (!producto) {
     lanzarError('Producto no encontrado', 404);
   }
   return producto;
 }
 
-export function crearProducto(datos) {
+export async function crearProducto(datos) {
   const datosValidados = validarProducto(datos);
-  const producto = { id: randomUUID(), ...datosValidados };
-  productos.push(producto);
-  return producto;
+  return await productosModel.crearProducto(datosValidados);
 }
 
-export function actualizarProducto(id, datos) {
-  const producto = obtenerProductoPorId(id);
+export async function actualizarProducto(id, datos) {
   const datosValidados = validarProducto(datos);
-  Object.assign(producto, datosValidados);
-  return producto;
+  await obtenerProductoPorId(id);
+  return await productosModel.actualizarProducto(id, datosValidados);
 }
 
-export function eliminarProducto(id) {
-  const producto = obtenerProductoPorId(id);
-  const indice = productos.findIndex((producto) => producto.id === id);
-  productos.splice(indice, 1);
+export async function eliminarProducto(id) {
+  const producto = await obtenerProductoPorId(id);
+  await productosModel.eliminarProducto(id);
   return producto;
 }

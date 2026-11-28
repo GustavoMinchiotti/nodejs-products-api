@@ -7,6 +7,6 @@ export function manejarErrores(error, req, res, next) {
     return res.status(error.status).json({ message: error.message });
   }
 
-  console.error('Error inesperado:', error.message);
+  console.error('Error inesperado. Codigo:', error.code || 'unknown');
   res.status(500).json({ message: 'Error interno del servidor' });
 }

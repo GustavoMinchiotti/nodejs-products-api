@@ -1,40 +1,40 @@
 import * as productosService from '../services/products.services.js';
 
-export function obtenerProductos(req, res, next) {
+export async function obtenerProductos(req, res, next) {
   try {
-    res.status(200).json(productosService.obtenerProductos());
+    res.status(200).json(await productosService.obtenerProductos());
   } catch (error) {
     next(error);
   }
 }
 
-export function obtenerProductoPorId(req, res, next) {
+export async function obtenerProductoPorId(req, res, next) {
   try {
-    res.status(200).json(productosService.obtenerProductoPorId(req.params.id));
+    res.status(200).json(await productosService.obtenerProductoPorId(req.params.id));
   } catch (error) {
     next(error);
   }
 }
 
-export function crearProducto(req, res, next) {
+export async function crearProducto(req, res, next) {
   try {
-    res.status(201).json(productosService.crearProducto(req.body));
+    res.status(201).json(await productosService.crearProducto(req.body));
   } catch (error) {
     next(error);
   }
 }
 
-export function actualizarProducto(req, res, next) {
+export async function actualizarProducto(req, res, next) {
   try {
-    res.status(200).json(productosService.actualizarProducto(req.params.id, req.body));
+    res.status(200).json(await productosService.actualizarProducto(req.params.id, req.body));
   } catch (error) {
     next(error);
   }
 }
 
-export function eliminarProducto(req, res, next) {
+export async function eliminarProducto(req, res, next) {
   try {
-    res.status(200).json(productosService.eliminarProducto(req.params.id));
+    res.status(200).json(await productosService.eliminarProducto(req.params.id));
   } catch (error) {
     next(error);
   }

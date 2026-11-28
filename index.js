@@ -1,11 +1,9 @@
 import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
-import dotenv from 'dotenv';
+import { conectarFirebase } from './config/firebase.js';
 import productsRouter from './routes/products.routes.js';
 import { manejarErrores } from './middlewares/error.middleware.js';
-
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -22,6 +20,12 @@ app.use((req, res) => {
 
 app.use(manejarErrores);
 
-app.listen(PORT, () => {
-  console.log(`Servidor iniciado en http://localhost:${PORT}`);
-});
+try {
+  await conectarFirebase();
+  app.listen(PORT, () => {
+    console.log(`Servidor iniciado en http://localhost:${PORT}`);
+  });
+} catch (error) {
+  console.error('No se pudo iniciar Firebase/Firestore. Codigo:', error.code || 'unknown');
+  process.exit(1);
+}
